@@ -1,0 +1,17 @@
+# Menggunakan base image Node.js versi full (besar)
+FROM node:20
+
+# Set working directory
+WORKDIR /app
+
+# Copy seluruh file proyek ke dalam container
+COPY . .
+
+# Install dependencies
+RUN npm install
+
+# Expose port aplikasi
+EXPOSE 3000
+
+# Jalankan aplikasi
+CMD ["npm", "start"]

@@ -1,0 +1,17 @@
+# Menggunakan base image Node.js berbasis Alpine (jauh lebih kecil)
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy seluruh file proyek
+COPY . .
+
+# Install dependencies
+RUN npm install
+
+# Expose port aplikasi
+EXPOSE 3000
+
+# Jalankan aplikasi
+CMD ["npm", "start"]

@@ -1,0 +1,33 @@
+# ==========================================
+# STAGE 1: Build & Install Dependencies
+# ==========================================
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy file package untuk install dependencies
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy source code aplikasi
+COPY index.js ./
+
+
+# ==========================================
+# STAGE 2: Production Runtime
+# ==========================================
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+# HANYA menyalin folder node_modules dan file app dari stage builder
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/index.js ./index.js
+
+# Expose port
+EXPOSE 3000
+
+# Jalankan aplikasi
+CMD ["node", "index.js"]
